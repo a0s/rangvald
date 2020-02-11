@@ -1,4 +1,8 @@
 #!/usr/bin/env sh
 
 DIRNAME=$(cd ${0%/*} && pwd -P)
-docker build "$DIRNAME" --tag django-todo --file "$DIRNAME/Dockerfile"
+DOCKER_FILE="Dockerfile"
+IMAGE_TAG="django-todo"
+docker build "$DIRNAME" \
+  --tag "$IMAGE_TAG" \
+  --file "$DIRNAME/$DOCKER_FILE"
